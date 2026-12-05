@@ -1,0 +1,13 @@
+FinalExamProject/
+  logic/registration.pl
+  functional/academic.rkt
+  grammar/grammar.txt
+  grammar/derivation.pdf
+  grammar/parse-tree.pdf
+  web/index.html
+  web/styles.css
+  web/app.js
+  web/screenshot.png
+  Screenshots/ (five Prolog and Racket execution screenshots)
+  report.pdf (project report plus screenshot evidence appendix)
+  README.txt
