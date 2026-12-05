@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive university course registration and academic information demo">
+  <title>University Course Registration System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="eyebrow">STUDENT SERVICES</div>
+      <h1>University Course Registration System</h1>
+      <p class="subtitle">Review academic progress and check course eligibility.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel student-panel" aria-labelledby="student-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ACADEMIC RECORD</p>
+          <h2 id="student-heading">Student information</h2>
+        </div>
+        <span class="section-number">01</span>
+      </div>
+      <form id="student-form">
+        <label for="student-select">Select a student</label>
+        <div class="form-row">
+          <select id="student-select" name="student" required>
+            <option value="s001">Alice (s001)</option>
+            <option value="s002">Bob (s002)</option>
+            <option value="s003">Charlie (s003)</option>
+            <option value="s004">Diana (s004)</option>
+          </select>
+          <button class="button button-primary" type="submit">Show Student Information</button>
+        </div>
+      </form>
+      <div id="student-output" class="student-output" aria-live="polite">
+        <div class="empty-state">Choose a student and select Show Student Information to view the academic record.</div>
+      </div>
+    </section>
+
+    <section class="panel eligibility-panel" aria-labelledby="eligibility-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">REGISTRATION CHECK</p>
+          <h2 id="eligibility-heading">Course eligibility</h2>
+        </div>
+        <span class="section-number">02</span>
+      </div>
+      <form id="eligibility-form">
+        <div class="form-grid">
+          <div>
+            <label for="eligibility-student">Student</label>
+            <select id="eligibility-student" name="eligibility-student" required>
+              <option value="s001">Alice (s001)</option>
+              <option value="s002">Bob (s002)</option>
+              <option value="s003">Charlie (s003)</option>
+              <option value="s004">Diana (s004)</option>
+            </select>
+          </div>
+          <div>
+            <label for="course-select">Course</label>
+            <select id="course-select" name="course" required>
+              <option value="CS101">CS101 - Introduction to Programming</option>
+              <option value="CS102">CS102 - Data Structures</option>
+              <option value="CS201">CS201 - Computer Organization</option>
+              <option value="CS202">CS202 - Programming Languages</option>
+              <option value="CS301">CS301 - Operating Systems</option>
+              <option value="CS302">CS302 - Artificial Intelligence</option>
+              <option value="CS303">CS303 - Machine Learning</option>
+              <option value="MATH101">MATH101 - College Mathematics</option>
+              <option value="MATH201">MATH201 - Linear Algebra</option>
+              <option value="WEB101">WEB101 - Web Development</option>
+            </select>
+          </div>
+        </div>
+        <button class="button button-dark" type="submit">Check Eligibility</button>
+      </form>
+      <p id="eligibility-result" class="result-message" aria-live="polite">Select a student and course to check registration eligibility.</p>
+    </section>
+
+    <section class="policy-note" aria-label="Registration policy">
+      <strong>Registration policy</strong>
+      <span>A grade of 60 or higher satisfies a prerequisite. A course already passed cannot be registered for again. Failed courses may be retaken.</span>
+    </section>
+  </main>
+
+  <footer>
+    <p>University Course Registration System <span aria-hidden="true">|</span> Created by Jayden Goins</p>
+  </footer>
+</body>
+</html>

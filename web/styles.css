@@ -1,0 +1,151 @@
+/* Filename: styles.css
+   Description: Styles for the University Course Registration System
+   Author: Jayden Goins
+   Date Modified: 12/04/2026
+*/
+:root {
+  --navy: #15243a;
+  --navy-soft: #203754;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --paper: #f3f6fa;
+  --white: #ffffff;
+  --line: #dce4ed;
+  --blue: #275d91;
+  --green: #167348;
+  --green-bg: #e9f7ef;
+  --red: #b42332;
+  --red-bg: #fff0f1;
+  --shadow: 0 14px 36px rgba(21, 36, 58, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.site-header {
+  background: linear-gradient(125deg, var(--navy), var(--navy-soft));
+  color: var(--white);
+  padding: 46px 24px 62px;
+}
+
+.header-inner, .page-shell {
+  width: min(100% - 40px, 980px);
+  margin: 0 auto;
+}
+
+.eyebrow, .section-kicker {
+  margin: 0 0 8px;
+  color: #8db8df;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.subtitle { margin: 13px 0 0; color: #d3dfeb; font-size: 1.03rem; }
+.page-shell { display: grid; gap: 22px; margin-top: -28px; padding-bottom: 36px; }
+
+.panel {
+  background: var(--white);
+  border: 1px solid rgba(220, 228, 237, 0.9);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.section-kicker { color: var(--blue); margin-bottom: 4px; }
+h2 { margin: 0; color: var(--navy); font-size: 1.45rem; letter-spacing: -0.025em; }
+.section-number { color: #a5b4c5; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.1em; }
+
+label { display: block; margin-bottom: 8px; color: #344256; font-size: 0.88rem; font-weight: 700; }
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 40px 10px 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cbd6e2;
+  border-radius: 8px;
+  font: inherit;
+}
+#student-select { font-weight: 600; }
+select:focus, button:focus-visible { outline: 3px solid rgba(39, 93, 145, 0.22); outline-offset: 2px; }
+.form-row { display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 12px; align-items: end; }
+.form-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; margin-bottom: 18px; }
+
+.button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.button:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(21, 36, 58, 0.13); }
+.button-primary { background: var(--blue); color: white; }
+.button-primary:hover { background: #1f4e7a; }
+.button-dark { background: var(--navy); color: white; }
+.button-dark:hover { background: #263c59; }
+
+.student-output { margin-top: 22px; }
+.empty-state { padding: 18px; color: var(--muted); background: #f7f9fc; border: 1px dashed #cbd6e2; border-radius: 10px; }
+.student-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.metric { padding: 14px 16px; background: #f4f7fb; border-radius: 10px; border: 1px solid #e5ebf2; }
+.metric span { display: block; color: var(--muted); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+.metric strong { display: block; margin-top: 3px; color: var(--navy); font-size: 1.35rem; }
+.record-title { margin: 0 0 9px; color: var(--navy); font-size: 1rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; min-width: 430px; }
+th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e7edf3; }
+th { color: #53647a; background: #f5f8fb; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+td { font-size: 0.91rem; }
+tr:last-child td { border-bottom: 0; }
+.grade-pass { color: var(--green); font-weight: 750; }
+.grade-fail { color: var(--red); font-weight: 750; }
+.failed-line { margin: 12px 0 0; color: var(--muted); font-size: 0.88rem; }
+.failed-line strong { color: var(--red); }
+
+.result-message { margin: 18px 0 0; padding: 15px 17px; background: #f5f8fb; border: 1px solid var(--line); border-radius: 10px; color: #4c5d72; }
+.result-message.success { color: var(--green); background: var(--green-bg); border-color: #b8e4c9; }
+.result-message.error { color: var(--red); background: var(--red-bg); border-color: #f1c4ca; }
+.result-message strong { display: block; margin-bottom: 3px; }
+.policy-note { display: flex; gap: 14px; align-items: baseline; padding: 16px 18px; color: #58677a; background: #e9eef4; border-radius: 10px; font-size: 0.88rem; }
+.policy-note strong { flex: 0 0 auto; color: var(--navy); }
+footer { padding: 23px 20px; color: #d5dfeb; background: var(--navy); text-align: center; font-size: 0.84rem; }
+footer p { margin: 0; }
+footer span { padding: 0 8px; color: #7893b2; }
+
+@media (max-width: 700px) {
+  .site-header { padding: 36px 0 55px; }
+  .header-inner, .page-shell { width: min(100% - 28px, 980px); }
+  .panel { padding: 21px 18px; }
+  .form-row, .form-grid { grid-template-columns: 1fr; }
+  .button { width: 100%; }
+  .student-summary { grid-template-columns: 1fr; }
+  .policy-note { display: block; }
+  .policy-note strong { display: block; margin-bottom: 4px; }
+}

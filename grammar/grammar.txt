@@ -1,0 +1,68 @@
+UNIVERSITY QUERY LANGUAGE (UQL) - BNF GRAMMAR
+Author: Jayden Goins
+Date: 12/04/2026
+
+1. Grammar
+
+<program> ::= <statement> | <statement> <program>
+
+<statement> ::= <show-command> ";"
+              | <check-command> ";"
+
+<show-command> ::= "SHOW" <show-target>
+
+<show-target> ::= <course-show>
+                | "STUDENTS"
+                | "GRADES" <student-id>
+                | "GPA" <student-id>
+                | "ELIGIBLE" <student-id>
+                | "PREREQUISITES" <course-id>
+
+<course-show> ::= "COURSES"
+                | "COURSES" <condition>
+
+<condition> ::= "WHERE" "CREDITS" <operator> <number>
+
+<check-command> ::= "CHECK" <student-id> <course-id>
+
+<operator> ::= "=" | ">" | "<" | ">=" | "<="
+
+<student-id> ::= STUDENT_ID
+<course-id> ::= COURSE_ID
+<number> ::= INTEGER
+
+2. Lexical definitions (regular expressions)
+
+STUDENT_ID: ^s[0-9]{3}$
+COURSE_ID:  ^[A-Z]{2,4}[0-9]{3}$
+INTEGER:    ^[0-9]+$
+OPERATOR:   ^(>=|<=|=|>|<)$
+
+The multi-character operators >= and <= are recognized before > and <.
+Keywords are case-sensitive and uppercase: SHOW, COURSES, STUDENTS,
+GRADES, GPA, ELIGIBLE, PREREQUISITES, WHERE, CREDITS, CHECK.
+The statement terminator is a semicolon (;).
+
+3. Example valid statements
+
+SHOW COURSES;
+SHOW STUDENTS;
+SHOW GRADES s001;
+SHOW GPA s002;
+SHOW ELIGIBLE s003;
+SHOW PREREQUISITES CS303;
+CHECK s001 CS302;
+SHOW COURSES WHERE CREDITS = 3;
+SHOW COURSES WHERE CREDITS > 2;
+SHOW COURSES WHERE CREDITS < 4;
+SHOW COURSES WHERE CREDITS >= 3;
+SHOW COURSES WHERE CREDITS <= 3;
+
+4. Notes on unambiguity
+
+Each SHOW command has one distinct keyword sequence after SHOW. A filtered
+course command is distinguished by the required WHERE keyword, while the
+unfiltered form ends after COURSES. CHECK commands begin with CHECK and
+therefore cannot be parsed as SHOW commands. Every statement has exactly one
+terminating semicolon. Identifier and number token boundaries are defined by
+the lexical regular expressions above.
